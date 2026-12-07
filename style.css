@@ -1,0 +1,26 @@
+:root{--g:#174b39;--g2:#2e7657;--ink:#17251f;--mut:#65736b}
+*{box-sizing:border-box}
+body{margin:0;background:#edf1ed;color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#123c30,#28694d);color:#fff;padding:18px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:22px}header a{color:#fff;font-size:13px;border:1px solid #fff5;padding:6px 12px;border-radius:99px;text-decoration:none}
+main{max-width:1200px;margin:24px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:22px}
+.panel{background:#fff;border:1px solid #e1e7e2;border-radius:16px;padding:18px;box-shadow:0 8px 30px #1b3c2b0b}
+h1{font-size:20px;margin:0 0 10px}h2{font-size:16px;margin:20px 0 6px}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;border:1px solid #cfd9d1;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+input:focus,select:focus{outline:0;border-color:var(--g2);box-shadow:0 0 0 3px #2e76571c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:8px}
+button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;background:#e9f0eb;color:#1b4a36}
+button.p{background:var(--g);color:#fff}button.d{background:#fbe9e9;color:#a33}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stage{background:linear-gradient(135deg,#dfe8df,#f1e9e0);border-radius:16px;padding:clamp(10px,3vw,28px)}
+canvas{width:100%;height:auto;display:block;border-radius:3%;box-shadow:0 18px 40px #17251f33}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button.on{background:var(--g);color:#fff}
+.hint{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}
+.login{max-width:360px;margin:12vh auto}
+@media(max-width:850px){main{grid-template-columns:1fr}.two,.row{grid-template-columns:1fr}}
+@media print{@page{size:landscape;margin:10mm}body{background:#fff}header,.panel,.tabs,.hint{display:none!important}main{display:block;margin:0;padding:0}.stage{background:none;padding:0}canvas{width:180mm;box-shadow:none}}
+.ad{max-width:1200px;margin:14px auto;padding:0 16px;text-align:center}.ad[hidden]{display:none}
+@media print{.ad{display:none!important}}
+textarea{width:100%;border:1px solid #cfd9d1;border-radius:10px;padding:10px 12px;font:13px monospace;min-height:80px}
