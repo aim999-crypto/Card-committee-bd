@@ -145,6 +145,10 @@
     "bottomCode": "",
     "bottomW": 300,
     "bottomH": 250,
-    "globalScript": ""
+    "globalScript": "",
+    "gateEnabled": true,
+    "gateUrl": "https://asiafilm.org/4/04baa788d44798e21dcd640a1f8edbcf",
+    "gateFree": 1,
+    "gateWait": 10
   }
 }
