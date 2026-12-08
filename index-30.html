@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d31">
+<title>বাংলাদেশ কার্ড সমিতি — Fun Card Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><b id="siteTitle">বাংলাদেশ কার্ড সমিতি</b></header>
+<div id="adTop" class="ad" hidden></div>
+<main>
+<section class="panel"><h1>নিজের কার্ড তৈরি করুন</h1>
+<label for="category">কার্ড ক্যাটাগরি</label><select id="category"></select>
+<label for="photoInput">নিজের ছবি</label><input id="photoInput" type="file" accept="image/*">
+<div class="hint">ছবি শুধু তোমার ব্রাউজারেই প্রসেস হয়, কোথাও আপলোড হয় না।</div>
+<label for="personName">নাম</label><input id="personName" maxlength="32" value="MAHFUZ">
+<div class="two"><div><label for="birth">জন্মতারিখ</label><input id="birth" type="date" value="2008-12-07"></div><div><label for="cardId">কার্ড নম্বর</label><input id="cardId" maxlength="22" value="BCS-2026-001"></div></div>
+<div class="acts"><button class="p" id="downloadBtn">PNG ডাউনলোড</button><button id="printBtn">প্রিন্ট</button><button id="resetBtn" style="grid-column:1/-1">রিসেট</button></div>
+<div class="hint" id="quota"></div>
+<div class="hint">⚠️ এটি শুধুই মজার নভেলটি কার্ড — সরকারি বা আইনি পরিচয়পত্র নয়।</div></section>
+<section><div class="tabs"><button class="on" data-s="front">সামনের পাশ</button><button data-s="back">পেছনের পাশ</button></div><div class="stage"><canvas id="cv" width="1586" height="1000"></canvas></div></section>
+</main>
+<div id="gate" class="modal" hidden><div class="mbox"><h1>🎁 আরেকটি কার্ড বানাবেন?</h1><p class="hint" id="gInfo">প্রথম কার্ডটি ফ্রি ছিল। পরের কার্ডের জন্য একটি স্পনসর্ড বিজ্ঞাপন দেখুন।</p>
+<div class="acts" style="grid-template-columns:1fr"><button class="p" id="gGo">▶ স্পনসর্ড বিজ্ঞাপন দেখুন</button><button class="p" id="gOk" hidden>✅ আনলক হয়েছে — কার্ড নিন</button><button id="gX">বাতিল</button></div>
+<p class="hint" id="gMsg"></p><p class="hint">এটি স্পনসর্ড (Sponsored) বিজ্ঞাপন, নতুন ট্যাবে খুলবে। কিছুক্ষণ সেখানে থেকে ফিরে এলে কার্ড আনলক হবে।</p></div></div>
+<div id="adBottom" class="ad" hidden></div>
+<script src="env.js"></script><script src="data.js"></script><script src="ads.js"></script><script src="card.js"></script><script src="app.js"></script></body></html>

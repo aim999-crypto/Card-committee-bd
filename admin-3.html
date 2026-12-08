@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>অ্যাডমিন প্যানেল</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><b>অ্যাডমিন প্যানেল</b><span><a href="index.html">← সাইট দেখুন</a> <a href="#" id="out" hidden>লগআউট</a></span></header>
+<div id="login" class="panel login"><h1>লগইন</h1><label>ইমেইল</label><input id="em" type="email" autocomplete="username"><label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password"><div class="acts"><button class="p" id="go" style="grid-column:1/-1">প্রবেশ</button></div><p class="hint" id="err"></p></div>
+<main id="app" hidden style="grid-template-columns:1fr;max-width:900px">
+<section class="panel"><h1>সাইট সেটিংস</h1>
+<div class="two"><div><label>সাইটের নাম</label><input id="s_title"></div><div><label>সংগঠনের নাম (কার্ডে)</label><input id="s_org"></div>
+<div><label>স্বাক্ষরকারী</label><input id="s_signer"></div><div><label>পদবি</label><input id="s_role"></div>
+<div><label>হারানো কার্ডের যোগাযোগ</label><input id="s_contact"></div><div><label>থিম রং</label><input id="s_accent" type="color"></div></div>
+<h2>ক্যাটাগরি (<span id="cnt"></span>টি)</h2><div id="rows"></div><button id="add">+ নতুন ক্যাটাগরি</button></section>
+<section class="panel"><h1>📢 বিজ্ঞাপন (Adsterra)</h1>
+<label><input type="checkbox" id="a_enabled" style="width:auto"> বিজ্ঞাপন চালু</label>
+<label>টপ ব্যানার কোড (যেমন 728×90)</label><textarea id="a_topCode"></textarea><div class="two"><input id="a_topW" type="number" placeholder="width"><input id="a_topH" type="number" placeholder="height"></div>
+<label>নিচের ব্যানার কোড (যেমন 300×250)</label><textarea id="a_bottomCode"></textarea><div class="two"><input id="a_bottomW" type="number" placeholder="width"><input id="a_bottomH" type="number" placeholder="height"></div>
+<label>গ্লোবাল স্ক্রিপ্ট (Social Bar / Popunder — ঐচ্ছিক)</label><textarea id="a_globalScript"></textarea>
+<h2>🎟️ বিজ্ঞাপন-গেট (২য় কার্ডের জন্য)</h2>
+<label><input type="checkbox" id="a_gateEnabled" style="width:auto"> বিজ্ঞাপন দেখে আনলক সিস্টেম চালু</label>
+<label>স্পনসর্ড লিংক (Smartlink)</label><input id="a_gateUrl">
+<div class="two"><div><label>ফ্রি কার্ড (সংখ্যা)</label><input id="a_gateFree" type="number"></div><div><label>বিজ্ঞাপন পেজে থাকার সময় (সেকেন্ড)</label><input id="a_gateWait" type="number"></div></div>
+<p class="hint">Adsterra ড্যাশবোর্ড থেকে পাওয়া কোড হুবহু পেস্ট করুন। ব্যানার আলাদা sandbox-এ চলে। গ্লোবাল স্ক্রিপ্ট সরাসরি পেজে বসে — শুধু বিশ্বস্ত https সোর্স দিন। নিজের বিজ্ঞাপনে নিজে ক্লিক করবেন না (অ্যাকাউন্ট ব্যান হতে পারে)।</p></section>
+<section class="panel"><h1>📊 পরিসংখ্যান</h1><button id="stRef">🔄 রিফ্রেশ</button><div id="stats" style="margin-top:10px;overflow-x:auto"></div><p class="hint">সময় বাংলাদেশ অনুযায়ী। "ইউনিক" = আলাদা ডিভাইস/ব্রাউজার। অ্যাড-ব্লকার থাকলে কিছু ভিজিট গোনা নাও হতে পারে।</p></section>
+<section class="panel"><h1>সেভ</h1>
+<div class="acts"><button class="p" id="save" style="grid-column:1/-1">✅ লাইভ সাইটে সেভ করুন</button><button id="exp">config.json ব্যাকআপ</button><button id="imp">ইমপোর্ট</button></div><input id="file" type="file" accept=".json" hidden><p class="hint" id="msg"></p>
+<h2>পাসওয়ার্ড পরিবর্তন</h2><div class="row" style="grid-template-columns:1fr auto"><input id="npw" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৮)"><button id="chg">পরিবর্তন</button></div></section></main>
+<script src="env.js"></script><script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),E=BCS_ENV;let cfg,tok=sessionStorage.bcs_tok||"";
+const SF=["title","org","signer","role","contact","accent"],AF=["topCode","topW","topH","bottomCode","bottomW","bottomH","globalScript","gateUrl","gateFree","gateWait"];
+const say=t=>$("msg").textContent=t;
+async function auth(path,body,method="POST"){const r=await fetch(E.url+"/auth/v1/"+path,{method,headers:{apikey:E.key,"Content-Type":"application/json",...(tok&&method==="PUT"?{Authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});return[r.ok,await r.json()]}
+async function show(){cfg=await BCS_LOAD();cfg.ads=Object.assign({enabled:false,topW:728,topH:90,bottomW:300,bottomH:250,gateEnabled:true,gateUrl:"https://asiafilm.org/4/04baa788d44798e21dcd640a1f8edbcf",gateFree:1,gateWait:10},cfg.ads);
+ $("login").hidden=true;$("app").hidden=false;$("out").hidden=false;
+ SF.forEach(k=>{const e=$("s_"+k);e.value=cfg.site[k]||"";e.oninput=()=>cfg.site[k]=e.value});
+ $("a_enabled").checked=cfg.ads.enabled;$("a_enabled").onchange=e=>cfg.ads.enabled=e.target.checked;$("a_gateEnabled").checked=cfg.ads.gateEnabled;$("a_gateEnabled").onchange=e=>cfg.ads.gateEnabled=e.target.checked;
+ AF.forEach(k=>{const e=$("a_"+k);e.value=cfg.ads[k]??"";e.oninput=()=>cfg.ads[k]=e.type==="number"?+e.value:e.value});rows();loadStats()}
+const H2=()=>({apikey:E.key,Authorization:"Bearer "+tok,"Content-Type":"application/json"});
+async function loadStats(){const T=$("stats");T.textContent="লোড হচ্ছে...";const r=await fetch(E.url+"/rest/v1/rpc/stats",{method:"POST",headers:H2(),body:"{}"});
+ if(!r.ok){T.textContent="লোড হয়নি ("+r.status+") — events SQL চালানো হয়েছে কিনা দেখুন";return}
+ const j=await r.json(),N={visit:"👥 ভিজিট",download:"⬇️ কার্ড ডাউনলোড",print:"🖨️ প্রিন্ট",ad_open:"📢 বিজ্ঞাপন ক্লিক",ad_watch:"✅ বিজ্ঞাপন দেখা (আনলক)"};
+ T.innerHTML="";const tb=document.createElement("table");tb.style.cssText="width:100%;border-collapse:collapse;font-size:13px";
+ const row=(v,h)=>{const tr=document.createElement("tr");v.forEach((x,k)=>{const c=document.createElement(h?"th":"td");c.textContent=x;c.style.cssText="padding:8px 6px;border-bottom:1px solid #e1e7e2;text-align:"+(k?"center":"left");tr.append(c)});tb.append(tr)};
+ row(["","আজ","৭ দিন","৩০ দিন","মোট","ইউনিক"],1);Object.keys(N).forEach(k=>{const o=j.find(x=>x.type===k)||{};row([N[k],o.today||0,o.d7||0,o.d30||0,o.total||0,o.uniq||0])});T.append(tb)}
+$("stRef").onclick=loadStats;
+function rows(){$("cnt").textContent=cfg.categories.length;const R=$("rows");R.innerHTML="";cfg.categories.forEach((c,i)=>{const d=document.createElement("div");d.className="row";
+ const a=document.createElement("input"),b=document.createElement("input"),x=document.createElement("button");a.value=c.name;b.value=c.tagline;x.textContent="✕";x.className="d";
+ a.oninput=()=>c.name=a.value;b.oninput=()=>c.tagline=b.value;x.onclick=()=>{if(confirm("মুছবেন?")){cfg.categories.splice(i,1);rows()}};d.append(a,b,x);R.append(d)})}
+$("go").onclick=async()=>{if(!E.url){$("err").textContent="env.js-এ Supabase URL/key দিন";return}
+ const[ok,j]=await auth("token?grant_type=password",{email:$("em").value.trim(),password:$("pw").value});
+ if(!ok){$("err").textContent="লগইন ব্যর্থ";return}tok=j.access_token;sessionStorage.bcs_tok=tok;show()};
+$("pw").onkeydown=e=>e.key==="Enter"&&$("go").click();
+$("out").onclick=()=>{sessionStorage.clear();location.reload()};
+if(tok)show();
+$("save").onclick=async()=>{const r=await fetch(E.url+"/rest/v1/site_config",{method:"POST",headers:{apikey:E.key,Authorization:"Bearer "+tok,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:cfg,updated_at:new Date().toISOString()})});
+ say(r.ok?"✅ সেভ হয়েছে — সাইটে লাইভ।":r.status===401||r.status===403?"সেশন শেষ বা অনুমতি নেই — আবার লগইন করুন।":"ব্যর্থ ("+r.status+")")};
+$("add").onclick=()=>{cfg.categories.push({name:"নতুন কার্ড",tagline:""});rows()};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"}));a.download="config.json";a.click()};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.site||!Array.isArray(j.categories))throw 0;const f=e.target.files[0];cfg=j;await show();say("ইমপোর্ট হয়েছে — সেভ চাপুন।")}catch(x){alert("সঠিক config.json নয়")}};
+$("chg").onclick=async()=>{if($("npw").value.length<8)return alert("কমপক্ষে ৮ অক্ষর");const[ok]=await auth("user",{password:$("npw").value},"PUT");$("npw").value="";say(ok?"পাসওয়ার্ড বদলেছে।":"ব্যর্থ — আবার লগইন করুন।")};
+</script></body></html>
